@@ -4,6 +4,8 @@ import "./globals.css";
 
 import { Sidebar } from "./components/layout/Sidebar";
 import { FollowBar } from "./components/layout/FollowBar";
+import { LoginModal } from "./components/modals/LoginModal";
+import { RegisterModal } from "./components/modals/RegisterModal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,6 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <LoginModal />
+        <RegisterModal />
         <div className="h-screen bg-black">
           <div className="container h-full mx-auto xl-px-30 max-w-6xl">
             <div className="grid grid-cols-4 h-full">

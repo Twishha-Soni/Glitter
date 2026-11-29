@@ -1,11 +1,19 @@
 'use client'
-import { useRouter } from "next/navigation";
 import { FaFeather } from "react-icons/fa";
+import { useCallback } from "react";
+
+import { useLoginModal } from "@/app/hooks/useLoginModal";
 
 export const SidebarTweetButton = () => {
-    const router = useRouter();
+    const loginModal = useLoginModal();
+
+    const onClick = useCallback(() => {
+        loginModal.onOpen();
+    }, [loginModal]);
+
     return (
-        <div onClick={() => router.push('/')}>
+        <div onClick={onClick}>
+            {/* mobile */}
             <div className="
                 mt-6
                 lg:hidden
@@ -23,6 +31,7 @@ export const SidebarTweetButton = () => {
             ">
                 <FaFeather size={24} color="white" />
             </div>
+            {/* desktop */}
             <div className="
                 mt-6
                 hidden
