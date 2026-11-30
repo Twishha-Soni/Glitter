@@ -5,6 +5,8 @@ import { useRegisterModal } from "@/app/hooks/useRegisterModal";
 import { useCallback, useState } from "react";
 import { Input } from "../Input";
 import { Modal } from "../Modal";
+import toast from "react-hot-toast";
+import { signIn } from "next-auth/react";
 
 export const RegisterModal = () => {
     const loginModal = useLoginModal();
@@ -27,14 +29,31 @@ export const RegisterModal = () => {
     const onSubmit = useCallback(async () => {
         try {
             setIsLoading(true);
-            // TODO: add real login
+            
+            const res = await fetch("api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, username, email, password }),
+            });
+
+            if(!res.ok) {
+                const data = await res.json().catch(() => null);
+                toast.error(data?.error ?? "Something went wrong");
+                return;
+            }
+
+            toast.success("Account created");
+
+            await signIn("credentials", { email, password, redirect: false });
+
             registerModal.onClose();
         } catch (error) {
             console.log(error);
+            toast.error("Something went wrong");
         } finally {
             setIsLoading(false);
         }
-    }, [registerModal]);
+    }, [name, username, email, password, registerModal]);
 
     const bodyContent = (
         <div className="flex flex-col gap-4">

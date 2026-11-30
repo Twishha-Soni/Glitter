@@ -5,6 +5,8 @@ import { useRegisterModal } from "@/app/hooks/useRegisterModal";
 import { useCallback, useState } from "react";
 import { Input } from "../Input";
 import { Modal } from "../Modal";
+import { signIn } from "next-auth/react";
+import toast from "react-hot-toast";
 
 export const LoginModal = () => {
     const loginModal = useLoginModal();
@@ -25,14 +27,23 @@ export const LoginModal = () => {
     const onSubmit = useCallback(async () => {
         try {
             setIsLoading(true);
-            // TODO: add real login
+            
+            const res = await signIn("credentials", { email, password, redirect: false });
+
+            if(res?.error) {
+                toast.error("Invalid email or password");
+                return;
+            }
+
+            toast.success("Logged in");
             loginModal.onClose();
         } catch (error) {
             console.log(error);
+            toast.error("Something went wrong");
         } finally {
             setIsLoading(false);
         }
-    }, [loginModal]);
+    }, [email, password, loginModal]);
 
     const bodyContent = (
         <div className="flex flex-col gap-4">

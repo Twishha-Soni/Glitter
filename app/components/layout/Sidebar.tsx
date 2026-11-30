@@ -1,9 +1,12 @@
+'use client'
+
 import { BsHouseFill, BsBellFill } from "react-icons/bs"
 import { FaUser } from "react-icons/fa"
 import { SidebarLogo } from "./SidebarLogo"
 import { SidebarItem } from "./SidebarItem";
 import { BiLogOut } from "react-icons/bi";
 import { SidebarTweetButton } from "./SidebarTweetButton";
+import { signOut } from "next-auth/react";
 
 export const Sidebar = () => {
     const items = [
@@ -37,7 +40,7 @@ export const Sidebar = () => {
                             icon={item.icon}
                         />
                     ))}
-                    <SidebarItem href="" onClick={() => {}} icon={BiLogOut} label="Logout" />
+                    <SidebarItem href="" onClick={signOut} icon={BiLogOut} label="Logout" />
                     <SidebarTweetButton />
                 </div>
             </div>
