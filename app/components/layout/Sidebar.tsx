@@ -47,7 +47,7 @@ export const Sidebar = () => {
                         />
                     ))}
                     {currentUser && (
-                        <SidebarItem onClick={() => signOut()} icon={BiLogOut} label="Logout" />
+                        <SidebarItem onClick={() => signOut()} icon={BiLogOut} label="Log out" />
                     )}
                     <SidebarTweetButton />
                 </div>
