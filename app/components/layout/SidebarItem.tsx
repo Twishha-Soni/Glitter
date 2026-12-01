@@ -3,28 +3,38 @@
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { IconType } from "react-icons";
+import { useLoginModal } from "@/app/hooks/useLoginModal";
+import { useCurrentUser } from "@/app/hooks/useCurrentUser";
 
 interface SidebarItemProps {
     label: string;
     href?: string;
     icon: IconType;
     onClick?: () => void;
+    auth?: boolean;
 }
 
 export const SidebarItem: React.FC<SidebarItemProps> = ({
-    label, href, icon: Icon, onClick
+    label, href, icon: Icon, onClick, auth
 }) => {
 
     const router = useRouter();
+    const { data: currentUser } = useCurrentUser();
+    const loginModal = useLoginModal();
 
     const handleClick = useCallback(() => {
         if(onClick) {
             return onClick();
         }
+
+        if(auth && !currentUser) {
+            return loginModal.onOpen();
+        }
+
         if(href) {
             router.push(href);
         }
-    }, [router, href, onClick]);
+    }, [auth, router, href, onClick, loginModal, currentUser]);
     
     return (
         <div onClick={handleClick} className="flex flex-row items-center">

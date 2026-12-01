@@ -7,10 +7,12 @@ import { Input } from "../Input";
 import { Modal } from "../Modal";
 import toast from "react-hot-toast";
 import { signIn } from "next-auth/react";
+import { useCurrentUser } from "@/app/hooks/useCurrentUser";
 
 export const RegisterModal = () => {
     const loginModal = useLoginModal();
     const registerModal = useRegisterModal();
+    const { mutate } = useCurrentUser();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -45,6 +47,7 @@ export const RegisterModal = () => {
             toast.success("Account created");
 
             await signIn("credentials", { email, password, redirect: false });
+            await mutate();
 
             registerModal.onClose();
         } catch (error) {
@@ -53,7 +56,7 @@ export const RegisterModal = () => {
         } finally {
             setIsLoading(false);
         }
-    }, [name, username, email, password, registerModal]);
+    }, [name, username, email, password, registerModal,mutate]);
 
     const bodyContent = (
         <div className="flex flex-col gap-4">

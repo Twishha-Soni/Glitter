@@ -7,8 +7,11 @@ import { SidebarItem } from "./SidebarItem";
 import { BiLogOut } from "react-icons/bi";
 import { SidebarTweetButton } from "./SidebarTweetButton";
 import { signOut } from "next-auth/react";
+import { useCurrentUser } from "@/app/hooks/useCurrentUser";
 
 export const Sidebar = () => {
+    const { data: currentUser } = useCurrentUser();
+
     const items = [
         {
             label: "Home",
@@ -18,12 +21,14 @@ export const Sidebar = () => {
         {
             label: "Notifications",
             href: '/notifications',
-            icon: BsBellFill
+            icon: BsBellFill,
+            auth: true
         },
         {
             label: "Profile",
-            href: '/users/123',
-            icon: FaUser
+            href: `/users/${currentUser?.id}`,
+            icon: FaUser,
+            auth: true
         },
     ];
 
@@ -38,9 +43,12 @@ export const Sidebar = () => {
                             href={item.href}
                             label={item.label}
                             icon={item.icon}
+                            auth={item.auth}
                         />
                     ))}
-                    <SidebarItem href="" onClick={signOut} icon={BiLogOut} label="Logout" />
+                    {currentUser && (
+                        <SidebarItem onClick={() => signOut()} icon={BiLogOut} label="Logout" />
+                    )}
                     <SidebarTweetButton />
                 </div>
             </div>

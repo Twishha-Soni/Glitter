@@ -7,10 +7,12 @@ import { Input } from "../Input";
 import { Modal } from "../Modal";
 import { signIn } from "next-auth/react";
 import toast from "react-hot-toast";
+import { useCurrentUser } from "@/app/hooks/useCurrentUser";
 
 export const LoginModal = () => {
     const loginModal = useLoginModal();
     const registerModal = useRegisterModal();
+    const { mutate } = useCurrentUser();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -36,6 +38,8 @@ export const LoginModal = () => {
             }
 
             toast.success("Logged in");
+            await mutate();
+
             loginModal.onClose();
         } catch (error) {
             console.log(error);
@@ -43,7 +47,7 @@ export const LoginModal = () => {
         } finally {
             setIsLoading(false);
         }
-    }, [email, password, loginModal]);
+    }, [email, password, loginModal, mutate]);
 
     const bodyContent = (
         <div className="flex flex-col gap-4">
