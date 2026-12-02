@@ -1,11 +1,6 @@
 import useSWR from "swr";
 import { fetcher } from "../libs/fetcher";
-
-interface User {
-    id: string;
-    name: string;
-    username: string;
-}
+import { User } from "../libs/selects";
 
 export const useUsers = () => {
     const { data, error, isLoading, mutate } = useSWR<User[]>("/api/users", fetcher);
