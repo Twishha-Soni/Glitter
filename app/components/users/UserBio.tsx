@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { useMemo } from "react";
 import { Button } from "../Button";
 import { BiCalendar } from "react-icons/bi";
+import { useFollow } from "@/app/hooks/useFollow";
 
 interface UserBioProps {
     userId: string
@@ -14,6 +15,7 @@ export const UserBio: React.FC<UserBioProps> = ({ userId }) => {
     const { data: fetchedUser } = useUser(userId);
     const { data: currentUser } = useCurrentUser();
     const editModal = useEditModal();
+    const { isFollowing, toggleFollow } = useFollow(userId);
 
     const createdAt = useMemo(() => {
         if(!fetchedUser?.createdAt) {
@@ -28,7 +30,7 @@ export const UserBio: React.FC<UserBioProps> = ({ userId }) => {
                 {currentUser?.id === userId ? (
                     <Button secondary label="Edit" onClick={editModal.onOpen} />
                 ) : (
-                    <Button label="Follow" onClick={() => {}} />
+                    <Button label={isFollowing ? "Unfollow" : "Follow"} secondary={!isFollowing} outline={isFollowing} onClick={toggleFollow} />
                 )}
             </div>
 

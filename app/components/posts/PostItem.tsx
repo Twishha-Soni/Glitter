@@ -6,8 +6,9 @@ import { formatDistanceToNowStrict } from "date-fns";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import { Avatar } from "../Avatar";
-import { AiOutlineHeart, AiOutlineMessage } from "react-icons/ai";
+import { AiFillHeart, AiOutlineHeart, AiOutlineMessage } from "react-icons/ai";
 import { Post } from "@/app/libs/selects";
+import { useLike } from "@/app/hooks/useLike";
 
 interface PostItemProps {
     data: Post;
@@ -15,8 +16,7 @@ interface PostItemProps {
 
 export const PostItem: React.FC<PostItemProps> = ({ data }) => {
     const router = useRouter();
-    const loginModal = useLoginModal();
-    const { data: currentUser } = useCurrentUser();
+    const { hasLiked, toggleLike } = useLike(data.id, data.likedIds);
 
     const goToUser = useCallback((event: React.MouseEvent) => {
         event.stopPropagation();
@@ -29,13 +29,10 @@ export const PostItem: React.FC<PostItemProps> = ({ data }) => {
 
     const onLike = useCallback((event: React.MouseEvent) => {
         event.stopPropagation();
+        toggleLike();    
+    }, [toggleLike]);
 
-        if(!currentUser) {
-            return loginModal.onOpen();
-        }
-
-        // TODO: real like
-    }, [currentUser, loginModal]);
+    const LikeIcon = hasLiked ? AiFillHeart : AiOutlineHeart;
 
     const createdAt = useMemo(() => {
         if(!data?.createdAt) return null;
@@ -81,15 +78,16 @@ export const PostItem: React.FC<PostItemProps> = ({ data }) => {
 
                     <div className="flex flex-row items-center mt-3 gap-10">
 
-                        <div className="flex flex-row items-center text-neutral-500 gap-2 cursor-pointer transition hover:text-sky-500">
+                        <div className={`flex flex-row items-center text-neutral-500 gap-2 cursor-pointer transition hover:text-sky-50`}>
                             <AiOutlineMessage size={20} />
                             <p>{data._count?.comments ?? 0}</p>
                         </div>
 
                         <div 
                             onClick={onLike}
-                            className="flex flex-row items-center text-neutral-500 gap-2 cursor-pointer transition hover:text-red-500">
-                            <AiOutlineHeart size={20} />
+                            className={`flex flex-row items-center text-neutral-500 gap-2 cursor-pointer transition hover:text-red-500
+                            ${hasLiked ? "text-red-500" : "text-neutral-500"}`}>
+                            <LikeIcon size={20} />
                             <p>{data.likedIds?.length ?? 0}</p>
                         </div>
 
