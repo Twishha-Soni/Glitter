@@ -2,8 +2,7 @@ import { postUserSelect } from "@/app/libs/selects";
 import prisma from "@/app/libs/prismadb";
 import { NextResponse } from "next/server";
 import { auth } from "@/app/auth";
-
-const MAX_LENGTH = 280;
+import { MAX_POST_LENGTH } from "@/app/libs/limits";
 
 export async function GET(request: Request) {
     try {
@@ -36,9 +35,9 @@ export async function POST(request: Request) {
 
         const { body } = await request.json();
 
-        if(typeof body !== "string" || !body.trim() || body.length > MAX_LENGTH) {
+        if(typeof body !== "string" || !body.trim() || body.length > MAX_POST_LENGTH) {
             return NextResponse.json(
-                { error: `Post must be 1-${MAX_LENGTH} characters` },
+                { error: `Post must be 1-${MAX_POST_LENGTH} characters` },
                 { status: 400 },
             );
         }

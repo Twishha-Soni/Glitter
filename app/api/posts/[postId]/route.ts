@@ -13,6 +13,10 @@ export async function GET(
             where: { id: postId },
             include: {
                 user: { select: postUserSelect },
+                comments: { 
+                    include: { user: { select: postUserSelect } },
+                    orderBy: { createdAt: "desc" },
+                 },
                 _count: { select: { comments: true }},
             }
         });

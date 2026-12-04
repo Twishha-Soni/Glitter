@@ -21,4 +21,12 @@ export interface Post {
     _count: PostCommentCount;
     likedIds: string[]
     body: string;
+    comments: Comment
+}
+
+export interface Comment {
+    id: string;
+    user: User;
+    createdAt: Date;
+    body: string;
 }

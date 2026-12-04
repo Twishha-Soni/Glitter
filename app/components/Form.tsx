@@ -8,12 +8,15 @@ import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
 import { Avatar } from "./Avatar";
 import { Button } from "./Button";
+import { MAX_POST_LENGTH } from "../libs/limits";
 
 interface FormProps {
     placeholder: string;
+    isComment?: boolean;
+    postId?: string;
 }
 
-export const Form: React.FC<FormProps> = ({ placeholder }) => {
+export const Form: React.FC<FormProps> = ({ placeholder, isComment, postId }) => {
     const registerModal = useRegisterModal();
     const loginModal = useLoginModal();
 
@@ -27,10 +30,10 @@ export const Form: React.FC<FormProps> = ({ placeholder }) => {
         try {
             setIsLoading(true);
 
-            const res = await fetch("/api/posts", {
+            const res = await fetch(isComment ? "/api/comments" : "/api/posts", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ body }),
+                body: JSON.stringify(isComment ? { body, postId } : { body }),
             });
 
             if(!res.ok) {
@@ -39,7 +42,7 @@ export const Form: React.FC<FormProps> = ({ placeholder }) => {
                 return;
             }
 
-            toast.success("Tweet Posted");
+            toast.success(isComment ? "Comment Posted" : "Tweet Posted");
             setBody("");
             await mutate((key) => typeof key === "string" && key.startsWith("/api/posts"));
         } catch(error) {
@@ -48,7 +51,7 @@ export const Form: React.FC<FormProps> = ({ placeholder }) => {
         } finally {
             setIsLoading(false);
         }
-    }, [body, mutate]);
+    }, [body, mutate, isComment, postId]);
 
     if(isUserLoading) {
         return <div className="border-b-[1px] border-neutral-800 h-32" />;
@@ -66,7 +69,7 @@ export const Form: React.FC<FormProps> = ({ placeholder }) => {
                             disabled={isLoading}
                             onChange={(e) => setBody(e.target.value)}
                             value={body}
-                            maxLength={280}
+                            maxLength={MAX_POST_LENGTH}
                             className="
                                 disabled:opacity-80
                                 peer
@@ -96,7 +99,7 @@ export const Form: React.FC<FormProps> = ({ placeholder }) => {
                             <Button 
                                 disabled={isLoading || !body.trim()}
                                 onClick={onSubmit}
-                                label="Post"
+                                label={isComment ? "Comment" : "Post"}
                             />
                         </div>
                     </div>

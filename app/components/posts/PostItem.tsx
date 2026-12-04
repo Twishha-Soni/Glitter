@@ -1,14 +1,12 @@
 'use client'
 
-import { useCurrentUser } from "@/app/hooks/useCurrentUser";
-import { useLoginModal } from "@/app/hooks/useLoginModal";
-import { formatDistanceToNowStrict } from "date-fns";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { Avatar } from "../Avatar";
 import { AiFillHeart, AiOutlineHeart, AiOutlineMessage } from "react-icons/ai";
 import { Post } from "@/app/libs/selects";
 import { useLike } from "@/app/hooks/useLike";
+import { TimeAgo } from "@/app/libs/TimeAgo";
 
 interface PostItemProps {
     data: Post;
@@ -34,11 +32,7 @@ export const PostItem: React.FC<PostItemProps> = ({ data }) => {
 
     const LikeIcon = hasLiked ? AiFillHeart : AiOutlineHeart;
 
-    const createdAt = useMemo(() => {
-        if(!data?.createdAt) return null;
-
-        return formatDistanceToNowStrict(new Date(data.createdAt));
-    }, [data.createdAt]);
+    const { createdAt } = TimeAgo(data);
 
     return (
         <div

@@ -1,6 +1,8 @@
 'use client'
 
+import { Form } from "@/app/components/Form";
 import { Header } from "@/app/components/Header";
+import { CommentFeed } from "@/app/components/posts/CommentFeed";
 import { PostItem } from "@/app/components/posts/PostItem";
 import { usePost } from "@/app/hooks/usePost";
 import { useParams } from "next/navigation";
@@ -27,6 +29,8 @@ const PostView = () => {
         <>
             <Header label="Tweet" showBackArrow />
             <PostItem data={fetchedPost} />
+            <Form postId={postId} isComment placeholder="Post your comment" />
+            <CommentFeed comments={fetchedPost.comments} />
         </>
     );
 }

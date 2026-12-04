@@ -2,14 +2,16 @@
 import { FaFeather } from "react-icons/fa";
 import { useCallback } from "react";
 
+import { useCurrentUser } from "@/app/hooks/useCurrentUser";
 import { useLoginModal } from "@/app/hooks/useLoginModal";
 
 export const SidebarTweetButton = () => {
     const loginModal = useLoginModal();
+    const { data: currentUser } = useCurrentUser();
 
     const onClick = useCallback(() => {
-        loginModal.onOpen();
-    }, [loginModal]);
+        if(!currentUser) loginModal.onOpen();
+    }, [loginModal, currentUser]);
 
     return (
         <div onClick={onClick}>
