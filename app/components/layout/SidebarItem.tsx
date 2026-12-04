@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import { IconType } from "react-icons";
 import { useLoginModal } from "@/app/hooks/useLoginModal";
 import { useCurrentUser } from "@/app/hooks/useCurrentUser";
+import { BsDot } from "react-icons/bs";
 
 interface SidebarItemProps {
     label: string;
@@ -12,10 +13,11 @@ interface SidebarItemProps {
     icon: IconType;
     onClick?: () => void;
     auth?: boolean;
+    alert?: boolean;
 }
 
 export const SidebarItem: React.FC<SidebarItemProps> = ({
-    label, href, icon: Icon, onClick, auth
+    label, href, icon: Icon, onClick, auth, alert
 }) => {
 
     const router = useRouter();
@@ -53,6 +55,9 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
                 lg:hidden
             ">
                 <Icon size={28} color="white" />
+                {alert ? (
+                    <BsDot className="text-sky-500 absolute -top-4 left-0" size={70} />
+                ) : null}
             </div>
             <div className="
                 relative
@@ -67,6 +72,9 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
                 cursor-pointer
             ">
                 <Icon size={24} color="white" />
+                {alert ? (
+                    <BsDot className="text-sky-500 absolute -top-4 left-0" size={70} />
+                ) : null}
                 <p className="hidden lg:block text-white text-xl">
                     {label}
                 </p>

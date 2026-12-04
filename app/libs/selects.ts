@@ -30,3 +30,9 @@ export interface Comment {
     createdAt: Date;
     body: string;
 }
+
+export interface Notification {
+    id: string,
+    body: string,
+    createdAt: Date,
+}

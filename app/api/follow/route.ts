@@ -1,6 +1,7 @@
 import prisma from "@/app/libs/prismadb";
 import { NextResponse } from "next/server";
 import { auth } from "@/app/auth";
+import { notify } from "@/app/libs/notify";
 
 async function updateFollow(request: Request, shouldFollow: boolean) {
     try {
@@ -50,6 +51,10 @@ async function updateFollow(request: Request, shouldFollow: boolean) {
             },
             select: { id: true, followingIds: true },
         });
+
+        if(shouldFollow) {
+            await notify(targetUserId, currentUserId, "followed you")
+        }
 
         return NextResponse.json(updatedUser);
     } catch(error) {

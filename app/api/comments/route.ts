@@ -3,6 +3,7 @@ import { MAX_POST_LENGTH } from "@/app/libs/limits";
 import { NextResponse } from "next/server";
 
 import prisma from "@/app/libs/prismadb";
+import { notify } from "@/app/libs/notify";
 
 export async function POST(request: Request) {
     try {
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
 
         const post = await prisma.post.findUnique({
             where: { id: postId },
-            select: { id: true }
+            select: { id: true, userId: true }
         });
 
         if(!post) {
@@ -37,6 +38,8 @@ export async function POST(request: Request) {
         const comment = await prisma.comment.create({
             data: { body: body.trim(), userId: session.user.id, postId: postId }
         });
+
+        await notify(post.userId, session.user.id, "replied to your tweet");
 
         return NextResponse.json(comment, { status: 201 });
     } catch(error) {

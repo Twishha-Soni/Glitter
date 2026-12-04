@@ -1,4 +1,5 @@
 import { auth } from "@/app/auth";
+import { notify } from "@/app/libs/notify";
 import prisma from "@/app/libs/prismadb";
 import { NextResponse } from "next/server";
 
@@ -19,7 +20,7 @@ async function updateLike(request: Request, shouldLike: boolean) {
 
         const post = await prisma.post.findUnique({
             where: { id: postId },
-            select: { likedIds: true },
+            select: { userId: true, likedIds: true },
         });
 
         if(!post) {
@@ -32,6 +33,7 @@ async function updateLike(request: Request, shouldLike: boolean) {
             return NextResponse.json({ likedIds: post.likedIds });
         }
 
+        
         const updatedPost = await prisma.post.update({
             where: { id: postId },
             data: {
@@ -41,7 +43,11 @@ async function updateLike(request: Request, shouldLike: boolean) {
             },
             select: { id: true, likedIds: true },
         });
-
+        
+        if(shouldLike) {
+            await notify(post.userId, userId, "liked your tweet");
+        }
+        
         return NextResponse.json(updatedPost);
     } catch(error) {
         console.log(error);
