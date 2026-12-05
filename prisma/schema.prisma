@@ -1,10 +1,12 @@
 generator client {
   provider = "prisma-client-js"
   output = "../app/generated"
+  binaryTargets = ["native", "linux-arm64-openssl-3.0.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
   provider = "mongodb"
+  url = env("DATABASE_URL")
 }
 
 model User {

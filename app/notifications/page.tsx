@@ -1,4 +1,5 @@
 //It’s a Server Component, which is what lets it run the check before sending anything:
+export const instant = false;
 
 import { redirect } from "next/navigation";
 import { Header } from "../components/Header";

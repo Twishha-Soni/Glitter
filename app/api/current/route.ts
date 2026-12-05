@@ -2,14 +2,14 @@ import { auth } from "@/app/auth";
 import { NextResponse } from "next/server";
 import prisma from "@/app/libs/prismadb";
 
-export async function GET() {
+export async function GET(request: Request) {
+    const session = await auth();
+
+    if(!session?.user?.id) {
+        return NextResponse.json(null);
+    }
+
     try {
-        const session = await auth();
-
-        if(!session?.user?.id) {
-            return NextResponse.json(null);
-        }
-
         const currentUser = await prisma.user.findUnique({
             where: { id: session.user.id },
             omit: { hashedPassword: true }

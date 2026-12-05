@@ -9,6 +9,7 @@ import toast from "react-hot-toast";
 import { Avatar } from "./Avatar";
 import { Button } from "./Button";
 import { MAX_POST_LENGTH } from "../libs/limits";
+import { TbMessageChatbotFilled } from "react-icons/tb";
 
 interface FormProps {
     placeholder: string;
@@ -106,9 +107,12 @@ export const Form: React.FC<FormProps> = ({ placeholder, isComment, postId }) =>
                 </div>
             ) : (
             <div className="py-8">
-                <h1 className="text-white text-2xl text-center mb-4 font-bold">
-                    Welcome to Glitter 🐦
-                </h1>
+                <div className="flex flex-row gap-4 items-center justify-center">
+                    <h1 className="text-white text-2xl text-center mb-4 font-bold ">
+                        Welcome to Glitter
+                    </h1>
+                    <TbMessageChatbotFilled className="-translate-y-2" size={35} color="#00a6f4"/>
+                </div>
                 <div className="flex flex-row items-center justify-center gap-4">
                     <Button label="Login" onClick={loginModal.onOpen} />
                     <Button label="Register" onClick={registerModal.onOpen} secondary />

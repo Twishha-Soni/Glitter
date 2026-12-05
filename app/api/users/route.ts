@@ -5,7 +5,8 @@ export async function GET() {
     try {
         const users = await prisma.user.findMany({
             orderBy: { createdAt: "desc" },
-            omit: { hashedPassword: true, email: true, emailVerified: true },
+            take: 20,
+            select: { id: true, name: true, username: true },
         });
 
         return NextResponse.json(users);

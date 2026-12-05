@@ -43,8 +43,8 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
             <div className="
                 relative
                 rounded-full
-                h-14
-                w-14
+                h-15
+                w-15
                 flex
                 items-center
                 justify-center

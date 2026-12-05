@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   allowedDevOrigins: [],
+  outputFileTracingIncludes: {
+    '/api/**/*': ['./app/generated/**/*'],
+    '/**/*': ['./app/generated/**/*'],
+  },
   turbopack: {
     rules: {
       "*.css": {
